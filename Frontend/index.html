@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZHAKE BARBER — Премиум Барбершоп</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08090b;
+      --surface: #111317;
+      --surface-2: #181b21;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #d4af37;
+      --gold-light: #f3d06b;
+      --gold-dark: #aa8722;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 16px 12px 48px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-card {
+      width: 100%;
+      max-width: 450px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(212, 175, 55, 0.08);
+    }
+
+    /* Барбер полюс акцент сызығы */
+    .barber-stripe {
+      height: 5px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #dc2626,
+        #dc2626 10px,
+        #f8fafc 10px,
+        #f8fafc 20px,
+        #2563eb 20px,
+        #2563eb 30px,
+        #f8fafc 30px,
+        #f8fafc 40px
+      );
+    }
+
+    /* Жоғарғы Hero бөлімі */
+    .hero {
+      position: relative;
+      padding: 32px 22px 26px;
+      background:
+        linear-gradient(to bottom, rgba(8, 9, 11, 0.55), var(--surface)),
+        url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(8, 9, 11, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-gold);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      background: linear-gradient(135deg, #ffffff 30%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: #cbd5e1;
+      font-size: 14px;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 14px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .body-content {
+      padding: 20px 20px 26px;
+    }
+
+    /* Әлеуметтік желі батырмалары */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .wa-btn {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.18), rgba(34, 197, 94, 0.06));
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+    }
+
+    .ig-btn {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.18), rgba(245, 158, 11, 0.08));
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      color: #f472b6;
+    }
+
+    /* Бөлім тақырыптары */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .sec-step {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Интерактивті Прайс / Қызмет карточкалары */
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .service-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .service-card:hover {
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    .service-card.selected {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(24, 27, 33, 0.95));
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.12);
+    }
+
+    .srv-info h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .srv-info p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .srv-price {
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.03em;
+    }
+
+    /* Форма элементтері */
+    .field-label {
+      display: block;
+      margin-top: 14px;
+      margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    input[type="date"],
+    input[type="text"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    /* Уақыт торкөзі */
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .slot-btn {
+      padding: 12px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: 'Oswald', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .slot-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .slot-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #090a0c;
+      font-weight: 700;
+      border-color: var(--gold-light);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
+    }
+
+    .slot-btn:disabled {
+      background: rgba(255, 255, 255, 0.02);
+      color: #475569;
+      border-color: rgba(255, 255, 255, 0.03);
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    /* Басты растау батырмасы */
+    .submit-btn {
+      width: 100%;
+      margin-top: 22px;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      color: #08090b;
+      font-family: 'Oswald', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(212, 175, 55, 0.38);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .msg {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      min-height: 22px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-card">
+    <div class="barber-stripe"></div>
+
+    <div class="hero">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Онлайн жазылу ашық
+      </div>
+      <h1>ZHAKE BARBER</h1>
+      <p class="hero-sub">Нағыз ерлер стилі. Дәлдік, тазалық және мінсіз образ.</p>
+      <div class="hero-meta">
+        <span>🕒 10:00 – 20:00</span>
+        <span>✂️ Жеке шебер</span>
+      </div>
+    </div>
+
+    <div class="body-content">
+      <div class="social-grid">
+        <a class="social-btn wa-btn" href="https://wa.me/77476535964" target="_blank">
+          <span>💬 WhatsApp жазу</span>
+        </a>
+        <a class="social-btn ig-btn" href="https://www.instagram.com/zhake_barber12/" target="_blank">
+          <span>📸 Instagram</span>
+        </a>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title">1. Қызметті таңдаңыз</div>
+        <span class="sec-step">Прайс</span>
+      </div>
+
+      <div class="service-list" id="serviceList">
+        <div class="service-card selected" data-service="Шаш қию">
+          <div class="srv-info">
+            <h3>Шаш қию (Haircut)</h3>
+            <p>Фейд, классика, шаш жуу және сәндеу • ~45 мин</p>
+          </div>
+          <div class="srv-price">3 000 ₸</div>
+        </div>
+
+        <div class="service-card" data-service="Сақал түзеу">
+          <div class="srv-info">
+            <h3>Сақал түзеу (Beard)</h3>
+            <p>Контур шығару, ұстарамен тазалау • ~30 мин</p>
+          </div>
+          <div class="srv-price">2 000 ₸</div>
+        </div>
+
+        <div class="service-card" data-service="Шаш + Сақал">
+          <div class="srv-info">
+            <h3>Кешенді (Шаш + Сақал)</h3>
+            <p>Толық күтім және стильді образ • ~60 мин</p>
+          </div>
+          <div class="srv-price">4 500 ₸</div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title">2. Күн мен уақыт</div>
+        <span class="sec-step">Кесте</span>
+      </div>
+
+      <label class="field-label" for="dateInput">Күнді таңдаңыз</label>
+      <input type="date" id="dateInput" />
+
+      <label class="field-label">Бос уақыттар</label>
+      <div id="slotsBox" class="slots"></div>
+
+      <div class="sec-head">
+        <div class="sec-title">3. Байланыс деректері</div>
+        <span class="sec-step">Растау</span>
+      </div>
+
+      <label class="field-label" for="nameInput">Атыңыз</label>
+      <input type="text" id="nameInput" placeholder="Мысалы: Әлихан" />
+
+      <label class="field-label" for="phoneInput">Телефон нөміріңіз</label>
+      <input type="tel" id="phoneInput" placeholder="+7 7XX XXX XX XX" />
+
+      <button class="submit-btn" id="submitBtn">Жазылуды растау</button>
+      <div class="msg" id="msgBox"></div>
+
+      <div class="footer-note">@zhake_barber12 • Алдын ала онлайн брондау жүйесі</div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "";
+    const dateInput = document.getElementById("dateInput");
+    const slotsBox = document.getElementById("slotsBox");
+    const nameInput = document.getElementById("nameInput");
+    const phoneInput = document.getElementById("phoneInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const msgBox = document.getElementById("msgBox");
+    const serviceCards = document.querySelectorAll(".service-card");
+
+    let selectedService = "Шаш қию";
+    let selectedTime = "";
+
+    serviceCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        serviceCards.forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedService = card.dataset.service;
+      });
+    });
+
+    const today = new Date().toISOString().split("T")[0];
+    dateInput.value = today;
+
+    async function loadSlots() {
+      selectedTime = "";
+      slotsBox.innerHTML = "<span style='color:#94a3b8;font-size:13px;'>Жүктелуде...</span>";
+      const date = dateInput.value;
+      if (!date) return;
+
+      try {
+        const res = await fetch(`${API_URL}/api/slots?date=${date}`);
+        const data = await res.json();
+        slotsBox.innerHTML = "";
+
+        data.slots.forEach((slot) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-btn";
+          btn.textContent = slot.time;
+          btn.disabled = !slot.available;
+
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".slot-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            selectedTime = slot.time;
+          });
+
+          slotsBox.appendChild(btn);
+        });
+      } catch (err) {
+        slotsBox.innerHTML = "<span style='color:#f87171;font-size:13px;'>Серверге қосылу мүмкін болмады.</span>";
+      }
+    }
+
+    submitBtn.addEventListener("click", async () => {
+      msgBox.style.color = "#f8fafc";
+      msgBox.textContent = "";
+
+      const payload = {
+        name: nameInput.value.trim(),
+        phone: phoneInput.value.trim(),
+        service: selectedService,
+        date: dateInput.value,
+        time: selectedTime
+      };
+
+      try {
+        const res = await fetch(`${API_URL}/api/bookings`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          msgBox.style.color = "#f87171";
+          msgBox.textContent = data.error || "Қате шықты";
+          return;
+        }
+
+        msgBox.style.color = "#4ade80";
+        msgBox.textContent = "✅ " + data.message;
+        nameInput.value = "";
+        phoneInput.value = "";
+        loadSlots();
+      } catch (err) {
+        msgBox.style.color = "#f87171";
+        msgBox.textContent = "Сервермен байланыс үзілді.";
+      }
+    });
+
+    dateInput.addEventListener("change", loadSlots);
+    loadSlots();
+  </script>
+</body>
+</html>
