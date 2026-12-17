@@ -1,5 +1,7 @@
+import json
 import os
 import sqlite3
+import urllib.request
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 
@@ -20,6 +22,9 @@ WORK_HOURS = [
     "10:00", "11:00", "12:00", "13:00", "14:00",
     "15:00", "16:00", "17:00", "18:00", "19:00", "20:00"
 ]
+
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 
 
 def get_db():
@@ -42,6 +47,39 @@ def init_db():
                 UNIQUE(date, time)
             )
         """)
+
+
+def send_telegram_notification(name: str, phone: str, service: str, date: str, time: str):
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        return
+
+    text = (
+        "💈 Жаңа онлайн жазылу!\n\n"
+        f"📅 Күні: {date}\n"
+        f"⏰ Уақыты: {time}\n"
+        f"✂️ Қызмет: {service}\n"
+        f"👤 Клиент: {name}\n"
+        f"📞 Телефон: {phone}"
+    )
+
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+    payload = json.dumps({
+        "chat_id": TELEGRAM_CHAT_ID,
+        "text": text
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            resp.read()
+    except Exception as e:
+        print(f"Telegram notification error: {e}")
 
 
 @app.route("/api/slots", methods=["GET"])
@@ -89,6 +127,7 @@ def create_booking():
     except sqlite3.IntegrityError:
         return jsonify({"error": "Бұл уақыт бос емес, басқа уақыт таңдаңыз"}), 409
 
+    send_telegram_notification(name, phone, service, date, time)
     return jsonify({"message": "Сәтті жазылдыңыз!"}), 201
 
 
