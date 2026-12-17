@@ -7,10 +7,14 @@ app = Flask(__name__)
 CORS(app)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "bookings.db")
+DB_PATH = os.path.join(BASE_DIR, "bookings_v2.db")
 
 PROJECT_DIR = os.path.abspath(os.path.join(BASE_DIR, ".."))
-FRONTEND_DIR = os.path.join(PROJECT_DIR, "Frontend") if os.path.exists(os.path.join(PROJECT_DIR, "Frontend")) else os.path.join(PROJECT_DIR, "frontend")
+FRONTEND_DIR = (
+    os.path.join(PROJECT_DIR, "Frontend")
+    if os.path.exists(os.path.join(PROJECT_DIR, "Frontend"))
+    else os.path.join(PROJECT_DIR, "frontend")
+)
 
 WORK_HOURS = [
     "10:00", "11:00", "12:00", "13:00", "14:00",
@@ -46,6 +50,7 @@ def get_slots():
     if not date:
         return jsonify({"error": "Күнді таңдаңыз"}), 400
 
+    init_db()
     with get_db() as conn:
         rows = conn.execute(
             "SELECT time FROM bookings WHERE date = ?", (date,)
@@ -61,6 +66,7 @@ def get_slots():
 
 @app.route("/api/bookings", methods=["POST"])
 def create_booking():
+    init_db()
     data = request.get_json(silent=True) or {}
     name = str(data.get("name", "")).strip()
     phone = str(data.get("phone", "")).strip()
