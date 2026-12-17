@@ -256,6 +256,8 @@
       font-weight: 700;
       color: var(--gold-light);
       letter-spacing: 0.03em;
+      white-space: nowrap;
+      margin-left: 12px;
     }
 
     /* Форма элементтері */
@@ -411,28 +413,76 @@
       </div>
 
       <div class="service-list" id="serviceList">
-        <div class="service-card selected" data-service="Шаш қию">
+        <div class="service-card selected" data-service="Шаш қию (Стрижка) — 4 000 ₸">
           <div class="srv-info">
-            <h3>Шаш қию (Haircut)</h3>
-            <p>Фейд, классика, шаш жуу және сәндеу • ~45 мин</p>
+            <h3>Шаш қию (Стрижка)</h3>
+            <p>Фейд, классика, шаш жуу және сәндеу</p>
+          </div>
+          <div class="srv-price">4 000 ₸</div>
+        </div>
+
+        <div class="service-card" data-service="Балалар шаш қиюы (14 жасқа дейін) — 3 000 ₸">
+          <div class="srv-info">
+            <h3>Балалар шаш қиюы</h3>
+            <p>14 жасқа дейінгі балаларға</p>
           </div>
           <div class="srv-price">3 000 ₸</div>
         </div>
 
-        <div class="service-card" data-service="Сақал түзеу">
+        <div class="service-card" data-service="Шаш қию + бет тазалау — 5 000 ₸">
           <div class="srv-info">
-            <h3>Сақал түзеу (Beard)</h3>
-            <p>Контур шығару, ұстарамен тазалау • ~30 мин</p>
+            <h3>Шаш қию + бет тазалау</h3>
+            <p>Кешенді күтім</p>
+          </div>
+          <div class="srv-price">5 000 ₸</div>
+        </div>
+
+        <div class="service-card" data-service="Жиектеу (Окантовка) — 1 000 ₸">
+          <div class="srv-info">
+            <h3>Жиектеу (Окантовка)</h3>
+            <p>Контурды тазалап, ретке келтіру</p>
+          </div>
+          <div class="srv-price">1 000 ₸</div>
+        </div>
+
+        <div class="service-card" data-service="Насадкамен қысқарту + жиектеу — 3 000 ₸">
+          <div class="srv-info">
+            <h3>Насадкамен + жиектеу</h3>
+            <p>Под насадку және окантовка</p>
+          </div>
+          <div class="srv-price">3 000 ₸</div>
+        </div>
+
+        <div class="service-card" data-service="Балшық маска + бет тазалау — 2 000 ₸">
+          <div class="srv-info">
+            <h3>Балшық маска + бет тазалау</h3>
+            <p>Бет терісін терең тазалау</p>
           </div>
           <div class="srv-price">2 000 ₸</div>
         </div>
 
-        <div class="service-card" data-service="Шаш + Сақал">
+        <div class="service-card" data-service="Шаш тонировкасы — 3 500 ₸">
           <div class="srv-info">
-            <h3>Кешенді (Шаш + Сақал)</h3>
-            <p>Толық күтім және стильді образ • ~60 мин</p>
+            <h3>Шаш тонировкасы</h3>
+            <p>Түсті жаңарту және теңестіру</p>
           </div>
-          <div class="srv-price">4 500 ₸</div>
+          <div class="srv-price">3 500 ₸</div>
+        </div>
+
+        <div class="service-card" data-service="Шаш қию + сақал — 6 000 ₸">
+          <div class="srv-info">
+            <h3>Шаш қию + сақал</h3>
+            <p>Толық образ (стрижка + борода)</p>
+          </div>
+          <div class="srv-price">6 000 ₸</div>
+        </div>
+
+        <div class="service-card" data-service="Сақал түзеу (Борода) — 2 500 ₸">
+          <div class="srv-info">
+            <h3>Сақал түзеу (Борода)</h3>
+            <p>Пішіндеу және контур шығару</p>
+          </div>
+          <div class="srv-price">2 500 ₸</div>
         </div>
       </div>
 
@@ -475,7 +525,7 @@
     const msgBox = document.getElementById("msgBox");
     const serviceCards = document.querySelectorAll(".service-card");
 
-    let selectedService = "Шаш қию";
+    let selectedService = "Шаш қию (Стрижка) — 4 000 ₸";
     let selectedTime = "";
 
     serviceCards.forEach((card) => {
