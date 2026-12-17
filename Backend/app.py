@@ -23,8 +23,15 @@ WORK_HOURS = [
     "15:00", "16:00", "17:00", "18:00", "19:00", "20:00"
 ]
 
-TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+TELEGRAM_BOT_TOKEN = os.environ.get(
+    "TELEGRAM_BOT_TOKEN",
+    "9125085448:AAEXW18n5DwDx5TNVGdNPd2Hc05K1WBPb90"
+).strip()
+
+TELEGRAM_CHAT_ID = os.environ.get(
+    "TELEGRAM_CHAT_ID",
+    "1105989532"
+).strip()
 
 
 def get_db():
@@ -50,7 +57,10 @@ def init_db():
 
 
 def send_telegram_notification(name: str, phone: str, service: str, date: str, time: str):
+    print(f"TG DEBUG -> token_len={len(TELEGRAM_BOT_TOKEN)}, chat_id={TELEGRAM_CHAT_ID}", flush=True)
+
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        print("TG DEBUG -> token немесе chat_id бос!", flush=True)
         return
 
     text = (
@@ -76,10 +86,11 @@ def send_telegram_notification(name: str, phone: str, service: str, date: str, t
     )
 
     try:
-        with urllib.request.urlopen(req, timeout=5) as resp:
-            resp.read()
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            body = resp.read().decode("utf-8", errors="ignore")
+            print(f"TG DEBUG -> Telegram жауабы: {body}", flush=True)
     except Exception as e:
-        print(f"Telegram notification error: {e}")
+        print(f"TG DEBUG -> Қате шықты: {e}", flush=True)
 
 
 @app.route("/api/slots", methods=["GET"])
